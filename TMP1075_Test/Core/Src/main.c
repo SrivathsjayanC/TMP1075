@@ -109,8 +109,8 @@ int main(void)
   uint16_t val1 = 0x3C0; // 60°C
   uint16_t val2 = 0x320; // 50°C
   //TMP1075_Set_Lower_Limit(&htmp,0x1E0);
-  TMP1075_Set_Upper_Limit(&htmp, val1);
-  TMP1075_Set_Lower_Limit(&htmp, val2);
+//  TMP1075_Set_Upper_Limit(&htmp, val1);
+//  TMP1075_Set_Lower_Limit(&htmp, val2);
   uint8_t i=0;
   /* USER CODE END 2 */
 
@@ -121,6 +121,8 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+	  TMP1075_Get_Temp_C(&htmp, &ff);
+	  HAL_Delay(1000);
 	  if(HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0))
 	  {
 		  i++;
@@ -202,7 +204,7 @@ static void MX_I2C1_Init(void)
 
   /* USER CODE END I2C1_Init 1 */
   hi2c1.Instance = I2C1;
-  hi2c1.Init.ClockSpeed = 400000;
+  hi2c1.Init.ClockSpeed = 100000;
   hi2c1.Init.DutyCycle = I2C_DUTYCYCLE_2;
   hi2c1.Init.OwnAddress1 = 0;
   hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;

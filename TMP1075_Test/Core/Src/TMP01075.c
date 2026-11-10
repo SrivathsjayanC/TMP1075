@@ -6,7 +6,7 @@
  */
 #include "TMP01075.h"
 
-static HAL_StatusTypeDef TMP1075_WriteReg(TMP1075_Handle_t *htmp,TMP1075_Reg_t Reg,uint16_t Data);
+static HAL_StatusTypeDef TMP1075_WriteReg (TMP1075_Handle_t * htmp, TMP1075_Reg_t Reg, uint16_t Data);
 /**
  * @brief  Initializes the TMP1075 temperature sensor with the specified configuration.
  *
@@ -26,17 +26,17 @@ static HAL_StatusTypeDef TMP1075_WriteReg(TMP1075_Handle_t *htmp,TMP1075_Reg_t R
  *         - HAL_BUSY:    The I2C peripheral is busy and cannot process the reset or write requests.
  *         - HAL_TIMEOUT: An I2C timeout occurred during the reset or configuration register write.
  */
-HAL_StatusTypeDef TMP1075_Init(TMP1075_Handle_t *htmp)
+HAL_StatusTypeDef TMP1075_Init (TMP1075_Handle_t * htmp)
 {
-	if(htmp->hi2c == NULL || htmp->Init.dev_addr == 0)
+	if ((htmp == NULL) || (htmp->hi2c == NULL) || (htmp->Init.dev_addr == 0U))
 	{
 		return HAL_ERROR;
 	}
-	if(htmp->Init.thermostat_mode > TMP1075_THERMOSTAT_INT_MODE ||
-			htmp->Init.conv_rate > TMP1075_CONV_RATE_220MS ||
-			htmp->Init.faults > TMP1075_FAULT_4 ||
-			htmp->Init.op_mode > TMP1075_MODE_SHUTDOWN ||
-			htmp->Init.pol > TMP1075_POL_HIGH)
+	if ((htmp->Init.thermostat_mode > TMP1075_THERMOSTAT_INT_MODE) ||
+			(htmp->Init.conv_rate > TMP1075_CONV_RATE_220MS) ||
+			(htmp->Init.faults > TMP1075_FAULT_4) ||
+			(htmp->Init.op_mode > TMP1075_MODE_SHUTDOWN) ||
+			(htmp->Init.pol > TMP1075_POL_HIGH))
 	{
 		return HAL_ERROR;
 	}
@@ -49,16 +49,16 @@ HAL_StatusTypeDef TMP1075_Init(TMP1075_Handle_t *htmp)
 			(htmp->Init.conv_rate << __TMP1075_RATE_POS));
 
 	status = TMP1075_Reset(htmp);
-	if(status != HAL_OK)
+	if (status != HAL_OK)
 	{
 		return status;
 	}
 	status = TMP1075_WriteReg(htmp, TMP1075_REG_CFG, reg);
-	if(status != HAL_OK)
+	if (status != HAL_OK)
 	{
 		return status;
 	}
-	htmp->Init.__config_reg = (uint8_t)(reg>>8U);
+	htmp->Init.__config_reg = (uint8_t)(reg >> 8U);
 
 	return status;
 }
@@ -80,14 +80,14 @@ HAL_StatusTypeDef TMP1075_Init(TMP1075_Handle_t *htmp)
  *         - HAL_BUSY:    The I2C peripheral is currently locked and cannot accept a new request.
  *         - HAL_TIMEOUT: The I2C transaction exceeded the specified maximum delay (TMP1075_I2C_DELAY).
  */
-static HAL_StatusTypeDef TMP1075_WriteReg(TMP1075_Handle_t *htmp,TMP1075_Reg_t Reg,uint16_t Data)
+static HAL_StatusTypeDef TMP1075_WriteReg (TMP1075_Handle_t * htmp, TMP1075_Reg_t Reg, uint16_t Data)
 {
 	uint8_t tx[2];
 
-	tx[0] = (uint8_t)(Data>>8U);
+	tx[0] = (uint8_t)(Data >> 8U);
 	tx[1] = (uint8_t)Data;
 
-	return HAL_I2C_Mem_Write(htmp->hi2c, htmp->Init.dev_addr, Reg, 1, tx, 2, TMP1075_I2C_DELAY);
+	return HAL_I2C_Mem_Write(htmp->hi2c, htmp->Init.dev_addr, Reg, 1U, tx, 2U, TMP1075_I2C_DELAY);
 }
 /**
  * @brief  Reads a 16-bit data value from a specific TMP1075 register.
@@ -100,7 +100,7 @@ static HAL_StatusTypeDef TMP1075_WriteReg(TMP1075_Handle_t *htmp,TMP1075_Reg_t R
  * @param  htmp        Pointer to a TMP1075_Handle_t structure that contains
  *                     the configuration information and I2C handle for the device.
  * @param  Tmp1075_Reg The target register address to read from (of type TMP1075_Reg_t).
- * @param  pData       Pointer to a uint16_t variable where the read data will be stored.
+ * @param  p_Data       Pointer to a uint16_t variable where the read data will be stored.
  *
  * @retval HAL_StatusTypeDef HAL status of the I2C transaction:
  *         - HAL_OK:      Data was read successfully.
@@ -109,22 +109,22 @@ static HAL_StatusTypeDef TMP1075_WriteReg(TMP1075_Handle_t *htmp,TMP1075_Reg_t R
  *         - HAL_BUSY:    The I2C peripheral is currently locked and cannot accept a new request.
  *         - HAL_TIMEOUT: The I2C read transaction exceeded the specified maximum delay (TMP1075_I2C_DELAY).
  */
-HAL_StatusTypeDef TMP1075_ReadReg(TMP1075_Handle_t *htmp,TMP1075_Reg_t Tmp1075_Reg,uint16_t *pData)
+HAL_StatusTypeDef TMP1075_ReadReg (TMP1075_Handle_t * htmp, TMP1075_Reg_t Tmp1075_Reg, uint16_t * p_Data)
 {
-	if(htmp->hi2c == NULL || htmp->Init.dev_addr == 0 || pData == NULL)
+	if ((htmp == NULL) || (htmp->hi2c == NULL) || (htmp->Init.dev_addr == 0) || (p_Data == NULL))
 	{
 		return HAL_ERROR;
 	}
 	HAL_StatusTypeDef status;
 	uint8_t rx[2];
 
-	status = HAL_I2C_Mem_Read(htmp->hi2c, htmp->Init.dev_addr, Tmp1075_Reg, 1, rx, 2, TMP1075_I2C_DELAY);
-	if(status != HAL_OK)
+	status = HAL_I2C_Mem_Read(htmp->hi2c, htmp->Init.dev_addr, Tmp1075_Reg, 1U, rx, 2U, TMP1075_I2C_DELAY);
+	if (status != HAL_OK)
 	{
 		return status;
 	}
 
-	*pData = (uint16_t)((uint16_t)rx[0]<<8 | (uint16_t)rx[1]);
+	*p_Data = (uint16_t)(((uint16_t)rx[0] << 8) | (uint16_t)rx[1]);
 
 	return status;
 }
@@ -145,9 +145,9 @@ HAL_StatusTypeDef TMP1075_ReadReg(TMP1075_Handle_t *htmp,TMP1075_Reg_t Tmp1075_R
  *         - HAL_BUSY:    The I2C peripheral is currently locked and cannot accept a new request.
  *         - HAL_TIMEOUT: The I2C transmit transaction exceeded the specified maximum delay (TMP1075_I2C_DELAY).
  */
-HAL_StatusTypeDef TMP1075_Reset(TMP1075_Handle_t *htmp)
+HAL_StatusTypeDef TMP1075_Reset (TMP1075_Handle_t * htmp)
 {
-	if(htmp->hi2c == NULL)
+	if ((htmp == NULL) || htmp->hi2c == NULL)
 	{
 		return HAL_ERROR;
 	}
@@ -155,7 +155,7 @@ HAL_StatusTypeDef TMP1075_Reset(TMP1075_Handle_t *htmp)
 	tx[0] = __TMP1075_GEN_CALL;
 	tx[1] = __TMP1075_RESET_COMMAND;
 
-	return HAL_I2C_Master_Transmit(htmp->hi2c,tx[0],&tx[1], 1, TMP1075_I2C_DELAY);
+	return HAL_I2C_Master_Transmit(htmp->hi2c, tx[0], &tx[1], 1U, TMP1075_I2C_DELAY);
 }
 /**
  * @brief  Triggers a single-shot temperature conversion on the TMP1075 device.
@@ -175,14 +175,14 @@ HAL_StatusTypeDef TMP1075_Reset(TMP1075_Handle_t *htmp)
  *         - HAL_BUSY:    The I2C peripheral is currently locked and cannot accept a new request.
  *         - HAL_TIMEOUT: The I2C write transaction exceeded the specified maximum delay (TMP1075_I2C_DELAY).
  */
-HAL_StatusTypeDef TMP1075_Trigger_Conv(TMP1075_Handle_t *htmp)
+HAL_StatusTypeDef TMP1075_Trigger_Conv (TMP1075_Handle_t * htmp)
 {
-	if(htmp->Init.dev_addr == 0 || htmp->hi2c == NULL)
+	if ((htmp == NULL) || (htmp->Init.dev_addr == 0) || (htmp->hi2c == NULL))
 	{
 		return HAL_ERROR;
 	}
 	htmp->Init.__config_reg |= __TMP1075_TRIGGER_0S;
-	return HAL_I2C_Mem_Write(htmp->hi2c, htmp->Init.dev_addr, TMP1075_REG_CFG, 1, (htmp->Init.__config_reg), 1, TMP1075_I2C_DELAY);
+	return HAL_I2C_Mem_Write(htmp->hi2c, htmp->Init.dev_addr, TMP1075_REG_CFG, 1U, (&htmp->Init.__config_reg), 1U, TMP1075_I2C_DELAY);
 }
 /**
  * @brief  Sets the upper temperature limit (T_HIGH) for the TMP1075 device.
@@ -205,15 +205,15 @@ HAL_StatusTypeDef TMP1075_Trigger_Conv(TMP1075_Handle_t *htmp)
  *         - HAL_BUSY:    The I2C peripheral is currently locked and cannot accept a new request.
  *         - HAL_TIMEOUT: The I2C write transaction exceeded the specified maximum delay.
  */
-HAL_StatusTypeDef TMP1075_Set_Upper_Limit(TMP1075_Handle_t *htmp, int16_t Val)
+HAL_StatusTypeDef TMP1075_Set_Upper_Limit (TMP1075_Handle_t * htmp, int16_t Val)
 {
-	if(htmp->Init.dev_addr == 0 || htmp->hi2c == NULL || Val > 0x0FFF)
+	if ((htmp == NULL) || (htmp->Init.dev_addr == 0) || (htmp->hi2c == NULL) || (Val > 0x0FFF))
 	{
 		return HAL_ERROR;
 	}
 	uint16_t limit;
-	limit = Val << __TMP1075_BIT_SHIFT;
-	return TMP1075_WriteReg(htmp,TMP1075_REG_THIGH, limit);
+	limit = (Val << __TMP1075_BIT_SHIFT);
+	return TMP1075_WriteReg(htmp, TMP1075_REG_THIGH, limit);
 }
 /**
  * @brief  Sets the lower temperature limit (T_LOW) for the TMP1075 device.
@@ -236,15 +236,15 @@ HAL_StatusTypeDef TMP1075_Set_Upper_Limit(TMP1075_Handle_t *htmp, int16_t Val)
  *         - HAL_BUSY:    The I2C peripheral is currently locked and cannot accept a new request.
  *         - HAL_TIMEOUT: The I2C write transaction exceeded the specified maximum delay.
  */
-HAL_StatusTypeDef TMP1075_Set_Lower_Limit(TMP1075_Handle_t *htmp, int16_t Val)
+HAL_StatusTypeDef TMP1075_Set_Lower_Limit (TMP1075_Handle_t * htmp, int16_t Val)
 {
-	if(htmp->Init.dev_addr == 0 || htmp->hi2c == NULL || Val > 0x0FFF)
+	if ((htmp == NULL) || (htmp->Init.dev_addr == 0) || (htmp->hi2c == NULL) || (Val > 0x0FFF))
 	{
 		return HAL_ERROR;
 	}
 	uint16_t limit;
-	limit = Val << __TMP1075_BIT_SHIFT;
-	return TMP1075_WriteReg(htmp,TMP1075_REG_TLOW, limit);
+	limit = (Val << __TMP1075_BIT_SHIFT);
+	return TMP1075_WriteReg(htmp, TMP1075_REG_TLOW, limit);
 }
 /**
  * @brief  Reads the current temperature from the TMP1075 device and converts it to Celsius.
@@ -257,7 +257,7 @@ HAL_StatusTypeDef TMP1075_Set_Lower_Limit(TMP1075_Handle_t *htmp, int16_t Val)
  *
  * @param  htmp  Pointer to a TMP1075_Handle_t structure that contains
  *               the configuration information and I2C handle for the device.
- * @param  pData Pointer to a float variable where the calculated temperature
+ * @param  p_Data Pointer to a float variable where the calculated temperature
  *               (in degrees Celsius) will be stored.
  *
  * @retval HAL_StatusTypeDef HAL status of the I2C transaction:
@@ -267,9 +267,9 @@ HAL_StatusTypeDef TMP1075_Set_Lower_Limit(TMP1075_Handle_t *htmp, int16_t Val)
  *         - HAL_BUSY:    The I2C peripheral is currently locked and cannot accept a new request.
  *         - HAL_TIMEOUT: The I2C read transaction exceeded the specified maximum delay.
  */
-HAL_StatusTypeDef TMP1075_Get_Temp_C(TMP1075_Handle_t *htmp,float *pData)
+HAL_StatusTypeDef TMP1075_Get_Temp_C (TMP1075_Handle_t * htmp,float * p_Data)
 {
-	if(htmp->Init.dev_addr == 0 || htmp->hi2c == NULL || pData == NULL)
+	if ((htmp == NULL) || (htmp->Init.dev_addr == 0) || (htmp->hi2c == NULL))
 	{
 		return HAL_ERROR;
 	}
@@ -277,7 +277,7 @@ HAL_StatusTypeDef TMP1075_Get_Temp_C(TMP1075_Handle_t *htmp,float *pData)
 	uint16_t temp_raw;
 	status = TMP1075_ReadReg(htmp, TMP1075_REG_TEMP, &temp_raw);
 
-	*pData = (float)((temp_raw>>__TMP1075_BIT_SHIFT)*__TMP1075_TEMP_LSB);
+	*p_Data = (float)((temp_raw >> __TMP1075_BIT_SHIFT) * __TMP1075_TEMP_LSB);
 
 	return status;
 }
