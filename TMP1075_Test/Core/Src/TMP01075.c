@@ -28,7 +28,7 @@ static HAL_StatusTypeDef TMP1075_WriteReg (TMP1075_Handle_t * htmp, TMP1075_Reg_
  */
 HAL_StatusTypeDef TMP1075_Init (TMP1075_Handle_t * htmp)
 {
-	if ((htmp == NULL) || (htmp->hi2c == NULL) || (htmp->Init.dev_addr == 0U))
+	if ((NULL == htmp) || (NULL == htmp->hi2c) || (0U == htmp->Init.dev_addr))
 	{
 		return HAL_ERROR;
 	}
@@ -111,7 +111,7 @@ static HAL_StatusTypeDef TMP1075_WriteReg (TMP1075_Handle_t * htmp, TMP1075_Reg_
  */
 HAL_StatusTypeDef TMP1075_ReadReg (TMP1075_Handle_t * htmp, TMP1075_Reg_t Tmp1075_Reg, uint16_t * p_Data)
 {
-	if ((htmp == NULL) || (htmp->hi2c == NULL) || (htmp->Init.dev_addr == 0) || (p_Data == NULL))
+	if ((NULL == htmp) || (NULL == htmp->hi2c) || (0U == htmp->Init.dev_addr)  || (NULL == p_Data))
 	{
 		return HAL_ERROR;
 	}
@@ -147,7 +147,7 @@ HAL_StatusTypeDef TMP1075_ReadReg (TMP1075_Handle_t * htmp, TMP1075_Reg_t Tmp107
  */
 HAL_StatusTypeDef TMP1075_Reset (TMP1075_Handle_t * htmp)
 {
-	if ((htmp == NULL) || htmp->hi2c == NULL)
+	if ((NULL == htmp) || (NULL == htmp->hi2c))
 	{
 		return HAL_ERROR;
 	}
@@ -177,7 +177,7 @@ HAL_StatusTypeDef TMP1075_Reset (TMP1075_Handle_t * htmp)
  */
 HAL_StatusTypeDef TMP1075_Trigger_Conv (TMP1075_Handle_t * htmp)
 {
-	if ((htmp == NULL) || (htmp->Init.dev_addr == 0) || (htmp->hi2c == NULL))
+	if ((NULL == htmp) || (NULL == htmp->hi2c) || (0U == htmp->Init.dev_addr))
 	{
 		return HAL_ERROR;
 	}
@@ -207,7 +207,7 @@ HAL_StatusTypeDef TMP1075_Trigger_Conv (TMP1075_Handle_t * htmp)
  */
 HAL_StatusTypeDef TMP1075_Set_Upper_Limit (TMP1075_Handle_t * htmp, int16_t Val)
 {
-	if ((htmp == NULL) || (htmp->Init.dev_addr == 0) || (htmp->hi2c == NULL) || (Val > 0x0FFF))
+	if ((NULL == htmp) || (NULL == htmp->hi2c) || (0U == htmp->Init.dev_addr) || (Val > 0x0FFF))
 	{
 		return HAL_ERROR;
 	}
@@ -238,7 +238,7 @@ HAL_StatusTypeDef TMP1075_Set_Upper_Limit (TMP1075_Handle_t * htmp, int16_t Val)
  */
 HAL_StatusTypeDef TMP1075_Set_Lower_Limit (TMP1075_Handle_t * htmp, int16_t Val)
 {
-	if ((htmp == NULL) || (htmp->Init.dev_addr == 0) || (htmp->hi2c == NULL) || (Val > 0x0FFF))
+	if ((NULL == htmp) || (NULL == htmp->hi2c) || (0U == htmp->Init.dev_addr) || (Val > 0x0FFF))
 	{
 		return HAL_ERROR;
 	}
@@ -269,7 +269,7 @@ HAL_StatusTypeDef TMP1075_Set_Lower_Limit (TMP1075_Handle_t * htmp, int16_t Val)
  */
 HAL_StatusTypeDef TMP1075_Get_Temp_C (TMP1075_Handle_t * htmp,float * p_Data)
 {
-	if ((htmp == NULL) || (htmp->Init.dev_addr == 0) || (htmp->hi2c == NULL))
+	if ((NULL == htmp) || (NULL == htmp->hi2c) || (0U == htmp->Init.dev_addr))
 	{
 		return HAL_ERROR;
 	}

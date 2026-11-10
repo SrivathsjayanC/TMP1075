@@ -1354,7 +1354,7 @@ HAL_StatusTypeDef TMP1075_Init (TMP1075_Handle_t * htmp)
  8001022:	b084      	sub	sp, #16
  8001024:	af00      	add	r7, sp, #0
  8001026:	6078      	str	r0, [r7, #4]
-	if ((htmp == NULL) || (htmp->hi2c == NULL) || (htmp->Init.dev_addr == 0U))
+	if ((NULL == htmp) || (NULL == htmp->hi2c) || (0U == htmp->Init.dev_addr))
  8001028:	687b      	ldr	r3, [r7, #4]
  800102a:	2b00      	cmp	r3, #0
  800102c:	d007      	beq.n	800103e <TMP1075_Init+0x1e>
@@ -1563,7 +1563,7 @@ HAL_StatusTypeDef TMP1075_ReadReg (TMP1075_Handle_t * htmp, TMP1075_Reg_t Tmp107
  800114a:	460b      	mov	r3, r1
  800114c:	607a      	str	r2, [r7, #4]
  800114e:	72fb      	strb	r3, [r7, #11]
-	if ((htmp == NULL) || (htmp->hi2c == NULL) || (htmp->Init.dev_addr == 0) || (p_Data == NULL))
+	if ((NULL == htmp) || (NULL == htmp->hi2c) || (0U == htmp->Init.dev_addr)  || (NULL == p_Data))
  8001150:	68fb      	ldr	r3, [r7, #12]
  8001152:	2b00      	cmp	r3, #0
  8001154:	d00a      	beq.n	800116c <TMP1075_ReadReg+0x2a>
@@ -1645,7 +1645,7 @@ HAL_StatusTypeDef TMP1075_Reset (TMP1075_Handle_t * htmp)
  80011c2:	b086      	sub	sp, #24
  80011c4:	af02      	add	r7, sp, #8
  80011c6:	6078      	str	r0, [r7, #4]
-	if ((htmp == NULL) || htmp->hi2c == NULL)
+	if ((NULL == htmp) || (NULL == htmp->hi2c))
  80011c8:	687b      	ldr	r3, [r7, #4]
  80011ca:	2b00      	cmp	r3, #0
  80011cc:	d003      	beq.n	80011d6 <TMP1075_Reset+0x16>
@@ -1695,16 +1695,16 @@ HAL_StatusTypeDef TMP1075_Trigger_Conv (TMP1075_Handle_t * htmp)
  8001208:	b086      	sub	sp, #24
  800120a:	af04      	add	r7, sp, #16
  800120c:	6078      	str	r0, [r7, #4]
-	if ((htmp == NULL) || (htmp->Init.dev_addr == 0) || (htmp->hi2c == NULL))
+	if ((NULL == htmp) || (NULL == htmp->hi2c) || (0U == htmp->Init.dev_addr))
  800120e:	687b      	ldr	r3, [r7, #4]
  8001210:	2b00      	cmp	r3, #0
  8001212:	d007      	beq.n	8001224 <TMP1075_Trigger_Conv+0x1e>
  8001214:	687b      	ldr	r3, [r7, #4]
- 8001216:	8a1b      	ldrh	r3, [r3, #16]
+ 8001216:	681b      	ldr	r3, [r3, #0]
  8001218:	2b00      	cmp	r3, #0
  800121a:	d003      	beq.n	8001224 <TMP1075_Trigger_Conv+0x1e>
  800121c:	687b      	ldr	r3, [r7, #4]
- 800121e:	681b      	ldr	r3, [r3, #0]
+ 800121e:	8a1b      	ldrh	r3, [r3, #16]
  8001220:	2b00      	cmp	r3, #0
  8001222:	d101      	bne.n	8001228 <TMP1075_Trigger_Conv+0x22>
 	{
@@ -1753,16 +1753,16 @@ HAL_StatusTypeDef TMP1075_Get_Temp_C (TMP1075_Handle_t * htmp,float * p_Data)
  8001264:	af00      	add	r7, sp, #0
  8001266:	6078      	str	r0, [r7, #4]
  8001268:	6039      	str	r1, [r7, #0]
-	if ((htmp == NULL) || (htmp->Init.dev_addr == 0) || (htmp->hi2c == NULL))
+	if ((NULL == htmp) || (NULL == htmp->hi2c) || (0U == htmp->Init.dev_addr))
  800126a:	687b      	ldr	r3, [r7, #4]
  800126c:	2b00      	cmp	r3, #0
  800126e:	d007      	beq.n	8001280 <TMP1075_Get_Temp_C+0x20>
  8001270:	687b      	ldr	r3, [r7, #4]
- 8001272:	8a1b      	ldrh	r3, [r3, #16]
+ 8001272:	681b      	ldr	r3, [r3, #0]
  8001274:	2b00      	cmp	r3, #0
  8001276:	d003      	beq.n	8001280 <TMP1075_Get_Temp_C+0x20>
  8001278:	687b      	ldr	r3, [r7, #4]
- 800127a:	681b      	ldr	r3, [r3, #0]
+ 800127a:	8a1b      	ldrh	r3, [r3, #16]
  800127c:	2b00      	cmp	r3, #0
  800127e:	d101      	bne.n	8001284 <TMP1075_Get_Temp_C+0x24>
 	{
