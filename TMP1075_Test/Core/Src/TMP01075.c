@@ -249,25 +249,26 @@ HAL_StatusTypeDef TMP1075_Set_Lower_Limit (TMP1075_Handle_t * htmp, int16_t Val)
 /**
  * @brief  Reads the current temperature from the TMP1075 device and converts it to Celsius.
  *
- * @details This function validates the input pointers and device address, reads the
- *          raw 16-bit temperature data from the TMP1075 temperature register (TEMP),
- *          shifts the raw data to extract the valid 12-bit result, and applies the
- *          LSB conversion factor to calculate the actual temperature in degrees Celsius
- *          as a floating-point value.
+ * @details This function validates the handle, I2C instance, and device address, then
+ *          reads the raw 16-bit temperature data from the TEMP register. If the read
+ *          fails, it assigns a sentinel error value of -99.0f to `p_Data` and returns
+ *          the HAL error status. On success, it right-shifts the raw data to extract
+ *          the 12-bit temperature value and multiplies it by the LSB factor to store
+ *          the result in degrees Celsius.
  *
- * @param  htmp  Pointer to a TMP1075_Handle_t structure that contains
- *               the configuration information and I2C handle for the device.
+ * @param  htmp   Pointer to a TMP1075_Handle_t structure that contains
+ *                the configuration information and I2C handle for the device.
  * @param  p_Data Pointer to a float variable where the calculated temperature
- *               (in degrees Celsius) will be stored.
+ *                (in degrees Celsius) will be stored, or -99.0f on read failure.
  *
  * @retval HAL_StatusTypeDef HAL status of the I2C transaction:
  *         - HAL_OK:      The temperature was read and converted successfully.
- *         - HAL_ERROR:   Invalid parameter(s) (e.g., NULL pointer or address of 0), NACK,
- *                        or an I2C communication error occurred during the read operation.
+ *         - HAL_ERROR:   Invalid parameter(s) (NULL handle, NULL I2C handle, or address of 0),
+ *                        NACK, or an I2C communication error occurred.
  *         - HAL_BUSY:    The I2C peripheral is currently locked and cannot accept a new request.
  *         - HAL_TIMEOUT: The I2C read transaction exceeded the specified maximum delay.
  */
-HAL_StatusTypeDef TMP1075_Get_Temp_C (TMP1075_Handle_t * htmp,float * p_Data)
+HAL_StatusTypeDef TMP1075_Get_Temp_C (TMP1075_Handle_t * htmp, float * p_Data)
 {
 	if ((NULL == htmp) || (NULL == htmp->hi2c) || (0U == htmp->Init.dev_addr))
 	{
@@ -276,7 +277,11 @@ HAL_StatusTypeDef TMP1075_Get_Temp_C (TMP1075_Handle_t * htmp,float * p_Data)
 	HAL_StatusTypeDef status;
 	uint16_t temp_raw;
 	status = TMP1075_ReadReg(htmp, TMP1075_REG_TEMP, &temp_raw);
-
+	if (status != HAL_OK)
+	{
+		*p_Data = -99.0f;
+		return status;
+	}
 	*p_Data = (float)((temp_raw >> __TMP1075_BIT_SHIFT) * __TMP1075_TEMP_LSB);
 
 	return status;
